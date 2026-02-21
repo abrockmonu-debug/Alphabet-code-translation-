@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zubi Alphabet Code Game</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        #game-container {
+            text-align: center;
+            border: 2px solid #00ffcc;
+            padding: 20px;
+            border-radius: 10px;
+            background: #262626;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+        }
+        input {
+            background: #333;
+            border: 1px solid #00ffcc;
+            color: #00ffcc;
+            padding: 10px;
+            font-size: 1.2rem;
+            width: 80%;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        canvas {
+            border: 1px solid #444;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <h2>2 Alphabet 93</h2>
+    <p>8 9 89 93? 1000 83 84 88.</p>
+    <input type="text" id="wordInput" placeholder="Type a word here..." autofocus>
+    <br>
+    <canvas id="codeCanvas" width="500" height="300"></canvas>
+</div>
+
+<script>
+    const canvas = document.getElementById('codeCanvas');
+    const ctx = canvas.getContext('2d');
+    const input = document.getElementById('wordInput');
+
+    function getLetterValue(char) {
+        const code = char.toLowerCase().charCodeAt(0);
+        if (code >= 97 && code <= 122) {
+            return code - 96;
+        }
+        return 0;
+    }
+
+    function draw() {
+        const word = input.value.toUpperCase();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Background effect
+        ctx.fillStyle = '#0a0a0a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        let totalSum = 0;
+        let individualCodes = [];
+        
+        for (let i = 0; i < word.length; i++) {
+            let val = getLetterValue(word[i]);
+            if (val > 0) {
+                individualCodes.push(val);
+                totalSum += val;
+            }
+        }
+
+        // Draw the Breakdown
+        ctx.fillStyle = '#00ffcc';
+        ctx.font = '20px Courier New';
+        ctx.textAlign = 'center';
+        
+        ctx.fillText("Word: " + word, canvas.width / 2, 50);
+        
+        ctx.font = '16px Courier New';
+        ctx.fillStyle = '#888';
+        ctx.fillText("Breakdown: " + individualCodes.join(' + '), canvas.width / 2, 100);
+
+        // Draw the Big Result
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 50px Courier New';
+        ctx.fillText(totalSum, canvas.width / 2, 180);
+
+        ctx.font = '18px Courier New';
+        ctx.fillStyle = '#00ffcc';
+        ctx.fillText("Alphabet Code Total", canvas.width / 2, 220);
+
+        // Add a little "Zubi" flair if the word is ZUBI
+        if (word === "ZUBI") {
+            ctx.strokeStyle = '#ff00ff';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+            ctx.fillStyle = '#ff00ff';
+            ctx.fillText("2 93 ACTIVE", canvas.width / 2, 270);
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    input.addEventListener('input', draw);
+    draw(); // Initial call
+</script>
+
+</body>
+</html>
